@@ -1,0 +1,259 @@
+
+.app {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.team {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 64px;
+  text-align: center;
+}
+
+.team input.team-name {
+  font-size: 40px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.score {
+  font-size: 84px;
+  line-height: 1;
+  font-weight: 600;
+  margin: 20px;
+}
+
+.minus {
+  background: white;
+  color: black;
+  border: none;
+  font-size: 40px;
+  padding: 8px 20px;
+  margin-top: 10px;
+  border-radius: 12px;
+}
+
+.settings-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 44px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* keep content away from screen edges on small devices */
+  box-sizing: border-box;
+}
+
+.modal-content {
+  background: white;
+  padding: 24px;
+  width: 100%;
+  max-width: 520px; /* wider modal for more room */
+  max-height: 90vh; /* constrain height and allow scrolling */
+  overflow-y: auto;
+  border-radius: 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.modal-content h2 { font-size: 22px; margin: 0 0 8px 0; }
+.modal-content h3 { font-size: 18px; margin: 8px 0; }
+
+.swatches {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+/* Modern modal form controls */
+.modal-content input.team-name {
+  background: #f6f8fb;
+  border: 1px solid #e3e7ee;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #111;
+  font-size: 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  width: calc(50% - 8px);
+  box-sizing: border-box;
+}
+
+.modal-content .swatches { margin-top: 6px; }
+
+/* Target select styling */
+.modal-content select.target-select {
+  background: #f6f8fb;
+  border: 1px solid #e3e7ee;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #111;
+  font-size: 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+@media (max-width: 520px) {
+  .modal-content select.target-select { width: 100%; }
+}
+
+/* Buttons inside modal */
+.modal-content .reset,
+.modal-content .close {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms;
+}
+
+.modal-content .reset {
+  background: white;
+  color: #1f2937;
+  border-color: #e6e9ef;
+  box-shadow: 0 4px 10px rgba(16,24,40,0.04);
+}
+
+.modal-content .reset:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,24,40,0.06); }
+
+.modal-content .close {
+  background: #2563eb; /* blue */
+  color: white;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.14);
+}
+
+.modal-content .close:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37,99,235,0.18); }
+
+/* Give buttons some space and align nicely */
+.modal-content .controls { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+
+/* Make the winner-reset match the modal button style */
+.winner-reset { padding: 10px 14px; border-radius: 9px; font-weight: 700; border: none; cursor: pointer; }
+
+/* Responsive: stack inputs and make buttons full-width on small screens */
+@media (max-width: 520px) {
+  .modal-content input.team-name { width: 100%; }
+  .modal-content .controls { flex-direction: column; }
+  .modal-content .reset, .modal-content .close { width: 100%; }
+}
+
+.team.winner {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transform: scale(1.02);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.team.loser {
+  opacity: 0.6;
+  filter: grayscale(12%);
+}
+
+.winner-banner {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 18px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 18px;
+  z-index: 30;
+}
+
+.winner-banner { display: flex; gap: 12px; align-items: center; }
+.winner-banner .winner-text { font-weight: 600; }
+.winner-reset {
+  background: white;
+  color: #111;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .winner-banner { flex-direction: column; gap: 8px; padding: 8px; }
+  .winner-reset { width: 100%; }
+}
+
+/* Small-screen tweaks */
+@media (max-width: 420px) {
+  .modal-content { padding: 12px; }
+  .modal-content h2 { font-size: 18px; }
+  .modal-content h3 { font-size: 16px; }
+  .swatch { width: 34px; height: 34px; margin: 3px; }
+  .reset, .close { font-size: 18px; padding: 8px 14px; }
+  .settings-btn { font-size: 36px; top: 8px; right: 10px; }
+}
+
+.reset, .close {
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 20px;
+}
+
+/* Landscape: show teams side-by-side */
+@media (orientation: landscape) {
+  .app {
+    flex-direction: row;
+  }
+
+  .team {
+    flex: 1 1 50%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .team input.team-name {
+    font-size: 32px;
+  }
+
+  .score {
+    font-size: 76px;
+  }
+
+  .minus {
+    font-size: 36px;
+    padding: 10px 24px;
+  }
+
+  .settings-btn {
+    top: 8px;
+    right: 12px;
+  }
+
+  .modal { padding: 28px; }
+}
