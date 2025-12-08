@@ -201,28 +201,35 @@
 }
 
 .winner-banner {
-  position: absolute;
+  position: fixed;
   left: 50%;
-  transform: translateX(-50%);
-  top: 18px;
-  background: rgba(0,0,0,0.6);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, rgba(0,0,0,0.75), rgba(0,0,0,0.65));
   color: white;
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 18px;
-  z-index: 30;
+  padding: 18px 28px;
+  border-radius: 16px;
+  font-size: 20px;
+  z-index: 120;
+  min-width: 320px;
+  max-width: 92%;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
 }
 
-.winner-banner { display: flex; gap: 12px; align-items: center; }
-.winner-banner .winner-text { font-weight: 600; }
+.winner-banner .winner-text { font-weight: 700; font-size: 22px; }
 .winner-reset {
   background: white;
   color: #111;
   border: none;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 16px;
 }
 
 /* Win animation */
@@ -242,8 +249,9 @@
 
 .team.winner .score { transform: scale(1.12); transition: transform 260ms ease; }
 
-@media (max-width: 420px) {
-  .winner-banner { flex-direction: column; gap: 8px; padding: 8px; }
+@media (max-width: 520px) {
+  .winner-banner { flex-direction: column; gap: 10px; padding: 12px; left: 50%; top: 48%; transform: translate(-50%, -48%); min-width: unset; }
+  .winner-banner .winner-text { font-size: 18px; }
   .winner-reset { width: 100%; }
 }
 
