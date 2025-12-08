@@ -26,6 +26,17 @@
   margin-bottom: 10px;
 }
 
+.games-won {
+  background: rgba(255,255,255,0.12);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  min-width: 40px;
+  text-align: center;
+}
+
 .score {
   font-size: 84px;
   line-height: 1;
@@ -248,6 +259,44 @@
 }
 
 .team.winner .score { transform: scale(1.12); transition: transform 260ms ease; }
+
+/* Previous winners banner (bottom) */
+.prev-winners-banner {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 120;
+  padding: 6px;
+}
+
+.prev-winner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.prev-winner .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  opacity: 0.9;
+}
+
+@media (max-width: 520px) {
+  .prev-winners-banner { bottom: 12px; gap: 8px; }
+  .prev-winner { font-size: 13px; padding: 6px 8px; }
+}
 
 @media (max-width: 520px) {
   .winner-banner { flex-direction: column; gap: 10px; padding: 12px; left: 50%; top: 48%; transform: translate(-50%, -48%); min-width: unset; }

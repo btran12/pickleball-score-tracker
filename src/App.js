@@ -16,6 +16,43 @@ export default function App() {
   const [gameOver, setGameOver] = useState(false);
   const [winner, setWinner] = useState(null); // 'A' or 'B'
   const [targetScore, setTargetScore] = useState(11);
+  const [prevWinners, setPrevWinners] = useState([]); // array of {side: 'A'|'B', name, time}
+  const [gamesA, setGamesA] = useState(0);
+  const [gamesB, setGamesB] = useState(0);
+
+  // persist previous winners to localStorage so history survives reloads
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('prevWinners');
+      if (raw) setPrevWinners(JSON.parse(raw));
+    } catch (e) {
+      // ignore parse errors
+    }
+  }, []);
+
+  // load games won counters from localStorage
+  useEffect(() => {
+    try {
+      const a = localStorage.getItem('gamesA');
+      const b = localStorage.getItem('gamesB');
+      if (a) setGamesA(Number(a));
+      if (b) setGamesB(Number(b));
+    } catch (e) {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('prevWinners', JSON.stringify(prevWinners));
+    } catch (e) {}
+  }, [prevWinners]);
+
+  // persist games counters
+  useEffect(() => {
+    try { localStorage.setItem('gamesA', String(gamesA)); } catch (e) {}
+  }, [gamesA]);
+  useEffect(() => {
+    try { localStorage.setItem('gamesB', String(gamesB)); } catch (e) {}
+  }, [gamesB]);
 
   const colors = ["#1E90FF","#FF6347","#2ECC71","#9B59B6","#F1C40F","#E67E22","#34495E"];
 
@@ -31,6 +68,15 @@ export default function App() {
       new Audio(process.env.PUBLIC_URL + '/crowd-cheering.mp3').play().catch(()=>{});
       setWinner(w);
       setGameOver(true);
+      // record previous winner (most recent first), keep up to 5
+      const name = w === 'A' ? teamAName : teamBName;
+      setPrevWinners(prev => {
+        const next = [{ side: w, name, time: Date.now() }, ...prev];
+        return next.slice(0, 5);
+      });
+        // increment cumulative games won
+        if (w === 'A') setGamesA(s => s + 1);
+        else setGamesB(s => s + 1);
     }
   };
 
@@ -55,6 +101,18 @@ export default function App() {
     setScoreB(0);
     setGameOver(false);
     setWinner(null);
+  };
+
+  const resetAll = () => {
+    // clear scores and history
+    setScoreA(0);
+    setScoreB(0);
+    setGameOver(false);
+    setWinner(null);
+    setPrevWinners([]);
+    setGamesA(0);
+    setGamesB(0);
+    try { localStorage.removeItem('prevWinners'); localStorage.removeItem('gamesA'); localStorage.removeItem('gamesB'); } catch (e) {}
   };
 
   useEffect(() => {
@@ -105,7 +163,7 @@ export default function App() {
       {gameOver && (
         <div className="winner-banner">
           <div className="winner-text">{winner === 'A' ? teamAName : teamBName} wins</div>
-          <button className="winner-reset" onClick={reset}>Reset</button>
+          <button className="winner-reset" onClick={reset}>Next</button>
         </div>
       )}
 
@@ -152,10 +210,31 @@ export default function App() {
             </div>
 
             <div className="controls">
-              <button className="reset" onClick={reset}>Reset Match</button>
+              <button className="reset" onClick={reset}>Reset Current Game</button>
+                <button className="reset" onClick={() => {
+                  if (window.confirm('Reset ALL matches and clear history? This cannot be undone.')) {
+                    resetAll();
+                  }
+                }}>Reset All Games</button>
               <button className="close" onClick={() => setModalOpen(false)}>Close</button>
             </div>
           </div>
+        </div>
+      )}
+
+      {prevWinners.length > 0 && (
+        <div className="prev-winners-banner">
+          {prevWinners.map(p => (
+            <div
+              key={p.time}
+              className="prev-winner"
+              style={{ background: p.side === 'A' ? colorA : colorB }}
+              title={`${p.name} won`}
+            >
+              <div className="dot" />
+              <div className="prev-name">{p.name}</div>
+            </div>
+          ))}
         </div>
       )}
     </div>
