@@ -1,6 +1,7 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
+import confetti from 'canvas-confetti';
 
 export default function App() {
   const [teamAName, setTeamAName] = useState("Team A");
@@ -54,6 +55,31 @@ export default function App() {
     setGameOver(false);
     setWinner(null);
   };
+
+  useEffect(() => {
+    if (!winner) return;
+
+    // confetti burst for ~2.5s
+    const duration = 2500;
+    const end = Date.now() + duration;
+    const colors = ['#ff0a54','#ff6b6b','#ffd166','#06d6a0','#118ab2','#5e60ce'];
+
+    (function frame() {
+      confetti({
+        particleCount: 8,
+        startVelocity: 45,
+        spread: 70,
+        ticks: 60,
+        origin: { x: Math.random(), y: Math.random() * 0.3 },
+        colors,
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    })();
+
+  }, [winner]);
 
   return (
     <div className="app">

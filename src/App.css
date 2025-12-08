@@ -201,6 +201,23 @@
   font-weight: 700;
 }
 
+/* Win animation */
+@keyframes popIn {
+  0% { transform: translateY(-8px) scale(0.96); opacity: 0; }
+  60% { transform: translateY(4px) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.winner-banner { animation: popIn 420ms cubic-bezier(.2,.9,.2,1); }
+
+.team.winner {
+  box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+  transform-origin: center;
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.team.winner .score { transform: scale(1.12); transition: transform 260ms ease; }
+
 @media (max-width: 420px) {
   .winner-banner { flex-direction: column; gap: 8px; padding: 8px; }
   .winner-reset { width: 100%; }
