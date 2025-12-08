@@ -4,6 +4,10 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .team {
@@ -15,6 +19,7 @@
   color: white;
   font-size: 64px;
   text-align: center;
+  cursor: pointer;
 }
 
 .team input.team-name {
@@ -52,6 +57,7 @@
   padding: 8px 20px;
   margin-top: 10px;
   border-radius: 12px;
+  cursor: pointer;
 }
 
 .settings-btn {
