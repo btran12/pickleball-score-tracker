@@ -28,6 +28,7 @@ export default function App() {
   const checkWin = (a, b) => {
     if ((a >= targetScore || b >= targetScore) && Math.abs(a - b) >= 2) {
       const w = a > b ? 'A' : 'B';
+      new Audio(process.env.PUBLIC_URL + '/crowd-cheering.mp3').play().catch(()=>{});
       setWinner(w);
       setGameOver(true);
     }
@@ -59,31 +60,35 @@ export default function App() {
   useEffect(() => {
     if (!winner) return;
 
-    // confetti burst for ~2.5s
-    const duration = 2500;
-    const end = Date.now() + duration;
+    // Start continuous confetti until `winner` is cleared (on reset).
     const colors = ['#ff0a54','#ff6b6b','#ffd166','#06d6a0','#118ab2','#5e60ce'];
 
-    (function frame() {
-      confetti({
-        particleCount: 8,
-        startVelocity: 45,
-        spread: 70,
-        ticks: 60,
-        origin: { x: Math.random(), y: Math.random() * 0.3 },
-        colors,
-      });
+    // initial burst
+    confetti({ particleCount: 40, spread: 120, origin: { x: 0.5, y: 0.2 }, colors });
 
-      if (Date.now() < end) {
-        requestAnimationFrame(frame);
-      }
-    })();
+    // repeat bursts every 600ms
+    const interval = setInterval(() => {
+      // multiple smaller bursts from random positions
+      confetti({ particleCount: 12, startVelocity: 40, spread: 70, origin: { x: Math.random(), y: Math.random() * 0.35 }, colors });
+      confetti({ particleCount: 8, startVelocity: 30, spread: 100, origin: { x: Math.random(), y: Math.random() * 0.35 }, colors });
+    }, 600);
 
+    return () => clearInterval(interval);
   }, [winner]);
 
   return (
     <div className="app">
-      <div className="settings-btn" onClick={() => setModalOpen(true)}>⚙️</div>
+      <button
+        className="settings-btn"
+        onClick={() => setModalOpen(true)}
+        aria-label="Open settings"
+        title="Settings"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z" fill="currentColor" />
+          <path fillRule="evenodd" clipRule="evenodd" d="M19.433 12.98a7.5 7.5 0 0 0 0-1.96l2.036-1.58a.5.5 0 0 0 .12-.64l-1.928-3.34a.5.5 0 0 0-.6-.22l-2.4.96a7.44 7.44 0 0 0-1.7-.98l-.36-2.52A.5.5 0 0 0 13.8 1h-3.6a.5.5 0 0 0-.495.42l-.36 2.52c-.59.24-1.14.56-1.66.94l-2.4-.96a.5.5 0 0 0-.6.22L1.41 8.8a.5.5 0 0 0 .12.64l2.036 1.58a7.5 7.5 0 0 0 0 1.96L1.54 14.56a.5.5 0 0 0-.12.64l1.928 3.34c.15.27.45.39.72.29l2.4-.96c.52.38 1.07.7 1.66.94l.36 2.52c.05.28.28.48.54.48h3.6c.26 0 .49-.2.54-.48l.36-2.52c.59-.24 1.14-.56 1.7-.98l2.4.96c.27.11.57-.02.72-.29l1.928-3.34a.5.5 0 0 0-.12-.64l-2.036-1.58zM12 16.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="currentColor" />
+        </svg>
+      </button>
 
       <div className={"team" + (gameOver && winner === 'A' ? ' winner' : gameOver ? ' loser' : '')} style={{ background: colorA }} onClick={incrementA}>
         <div className="team-name" >{teamAName}</div>

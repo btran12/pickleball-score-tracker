@@ -45,11 +45,35 @@
 
 .settings-btn {
   position: absolute;
-  top: 10px;
-  right: 15px;
-  font-size: 44px;
+  top: 12px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: white;
   cursor: pointer;
-  z-index: 20;
+  z-index: 30;
+  transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.settings-btn svg { display: block; }
+
+.settings-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.09);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.settings-btn:active { transform: translateY(0); }
+
+.settings-btn:focus {
+  outline: 3px solid rgba(66,153,225,0.22);
+  outline-offset: 2px;
 }
 
 .modal {
@@ -259,7 +283,7 @@
   }
 
   .score {
-    font-size: 76px;
+    font-size: 150px;
   }
 
   .minus {
