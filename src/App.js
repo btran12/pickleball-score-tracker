@@ -30,6 +30,21 @@ export default function App() {
     }
   }, []);
 
+  // load saved settings (team names, colors, target)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('settings');
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s.teamAName) setTeamAName(s.teamAName);
+        if (s.teamBName) setTeamBName(s.teamBName);
+        if (s.colorA) setColorA(s.colorA);
+        if (s.colorB) setColorB(s.colorB);
+        if (s.targetScore) setTargetScore(s.targetScore);
+      }
+    } catch (e) {}
+  }, []);
+
   // load games won counters from localStorage
   useEffect(() => {
     try {
@@ -45,6 +60,14 @@ export default function App() {
       localStorage.setItem('prevWinners', JSON.stringify(prevWinners));
     } catch (e) {}
   }, [prevWinners]);
+
+  // persist core settings whenever they change
+  useEffect(() => {
+    try {
+      const s = { teamAName, teamBName, colorA, colorB, targetScore };
+      localStorage.setItem('settings', JSON.stringify(s));
+    } catch (e) {}
+  }, [teamAName, teamBName, colorA, colorB, targetScore]);
 
   // persist games counters
   useEffect(() => {
